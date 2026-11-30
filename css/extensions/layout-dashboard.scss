@@ -20,7 +20,7 @@
     --dash-topbar-height: 3.75rem;
 
     display: grid; grid-template-columns: minmax(0, 1fr);
-    min-height: 100dvh;
+    min-height: calc(100dvh - var(--drupal-displace-offset-top, 0px));
     position: relative;
 
     // --- Боковая панель навигации (на мобильных — выдвижная шторка) -------
@@ -135,7 +135,7 @@
       display: flex; align-items: center; justify-content: space-between; gap: 1rem;
       min-height: var(--dash-topbar-height);
       padding: .75rem var(--dash-gap);
-      position: sticky; top: 0; z-index: var(--z-sticky);
+      position: sticky; top: var(--drupal-displace-offset-top, 0px); z-index: var(--z-sticky);
     }
 
     &__toggle {
@@ -155,8 +155,8 @@
       transition: grid-template-columns var(--transition-base);
 
       &__sidebar {
-        height: 100dvh; max-width: none; width: 100%;
-        position: sticky; top: 0; z-index: auto;
+        height: calc(100dvh - var(--drupal-displace-offset-top, 0px)); max-width: none; width: 100%;
+        position: sticky; top: var(--drupal-displace-offset-top, 0px); z-index: auto;
         transform: none;
       }
 

@@ -235,12 +235,21 @@
     --menu-mobile-btn-size: 24px;
 
     // --- 8. Шкала Z-Index -------------------------------------------------
-    --z-dropdown: 1000;
-    --z-sticky: 1020;
-    --z-fixed: 1030;
-    --z-modal-backdrop: 1050;
-    --z-modal: 1060;
-    --z-toast: 1080;
+    //<editor-fold defaultstate="collapsed" desc="Описание: шкала слоёв Z-Index, согласованная с админкой Drupal 11">
+    // Слои страницы (200–400) расположены строго ниже админ-интерфейса Drupal:
+    // Navigation top-bar (490), control-bar (499), Contextual links (500–501),
+    // Off-canvas (501), Toolbar tray (501) и Toolbar bar (502),
+    // а также выше локальных виджетов контента и .dropbutton-widget (100).
+    // Модальные слои и уведомления (1255–1280) расположены выше админ-панели
+    // (включая статичный .toolbar-bar 1250 и Navigation dropdown 1000),
+    // в соответствии со стандартом Drupal 11 Core / Claro (--jui-dialog-z-index: 1260).
+    //</editor-fold>
+    --z-dropdown: 200;
+    --z-sticky: 300;
+    --z-fixed: 400;
+    --z-modal-backdrop: 1255;
+    --z-modal: 1260;
+    --z-toast: 1280;
 
     // --- 9. Модальные окна и диалоги --------------------------------------
     --modal-backdrop-bg: rgba(0, 0, 0, .5);

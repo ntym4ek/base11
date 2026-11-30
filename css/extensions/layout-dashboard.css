@@ -9,7 +9,7 @@
     --dash-topbar-height: 3.75rem;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    min-height: 100dvh;
+    min-height: calc(100dvh - var(--drupal-displace-offset-top, 0px));
     position: relative;
   }
   .b11-dashboard__sidebar {
@@ -150,7 +150,7 @@
     min-height: var(--dash-topbar-height);
     padding: 0.75rem var(--dash-gap);
     position: sticky;
-    top: 0;
+    top: var(--drupal-displace-offset-top, 0px);
     z-index: var(--z-sticky);
   }
   .b11-dashboard__toggle {
@@ -170,11 +170,11 @@
       transition: grid-template-columns var(--transition-base);
     }
     .b11-dashboard__sidebar {
-      height: 100dvh;
+      height: calc(100dvh - var(--drupal-displace-offset-top, 0px));
       max-width: none;
       width: 100%;
       position: sticky;
-      top: 0;
+      top: var(--drupal-displace-offset-top, 0px);
       z-index: auto;
       transform: none;
     }
@@ -224,4 +224,4 @@
   }
 }
 
-/*# sourceMappingURL=data:application/json;charset=utf-8,%7B%22version%22:3,%22sourceRoot%22:%22%22,%22sources%22:%5B%22../supplies/_b11-layers.scss%22,%22layout-dashboard.scss%22%5D,%22names%22:%5B%5D,%22mappings%22:%22AAOA;ACAA;EAME;IACE;IACA;IACA;IACA;IACA;IACA;IAEA;IAAe;IACf;IACA;;EAGA;IACE;IACA;IACA;IACA;IAAe;IACf;IAAgB;IAAkC;IAClD;IAAS;IAAiB;IAAQ;IAClC;IACA;IACA;IACA;;EAGF;IACE;IACA;;EAIF;IACE;IAAe;IAAqB;IAAgC;IACpE;;EAGF;IACE;IACA;IAAkB;IAAyB;;EAG7C;IAAiB;;EAGjB;IACE;IAAe;IAAwB;IAAc;IACrD;;EAGF;IACE;IAAe;IAAwB;;EAGzC;IACE;IAA0B;IAAgC;IAAkB;IAAuB;IACnG;;EAGF;IACE;IAAe;IAAwB;IACvC;IACA;IAAW;;EAGb;IACE;IACA;IAA0B;IAAgC;IAC1D;IAAe;IAAqB;IACpC;IACA;;EAEA;IACE;IACA;;EAGF;IACE;IACA;IAA6B;;EAIjC;IACE;IAAsB;IAAqB;IAAyB;IACpE;IAAgB;;EAGlB;IACE;IACA;IAAkB;IAAyB;;EAG7C;IACE;IACA;IAAe;IAAwB;IACvC;IAAkB;;EAIpB;IACE;IACA;IAAU;IAAiB;IAC3B;IAAY;IAAsB;IAClC;;EAGF;IACE;IAAY;IAAsB;;EAIpC;IACE;IAAe;IACf;;EAIF;IACE;IACA;IACA;IAAe;IAAqB;IAAgC;IACpE;IACA;IACA;IAAkB;IAAQ;;EAG5B;IACE;IAAsB;IAAqB;IAAyB;;EAItE;IACE;IACA;IACA;;EAIF;IA3IF;MA4II;MACA;;IAEA;MACE;MAAgB;MAAiB;MACjC;MAAkB;MAAQ;MAC1B;;IAGF;MACE;MACA;MAA6C;MAC7C;MAA0B;MAC1B;MAAsB;MAAqB;MAAyB;MACpE;MACA;MACA;MAAa;;IAEb;MACE;MACA;;IAIJ;MAEE;;IAIF;MACE;;IAGF;MACE;MACA;;IAGF;MAAkC;;IAElC;MAGE;;IAGF;MACE;MACA;;IAGF;MACE;MACA%22,%22file%22:%22layout-dashboard.css%22%7D */
+/*# sourceMappingURL=data:application/json;charset=utf-8,%7B%22version%22:3,%22sourceRoot%22:%22%22,%22sources%22:%5B%22../supplies/_b11-layers.scss%22,%22layout-dashboard.scss%22%5D,%22names%22:%5B%5D,%22mappings%22:%22AAOA;ACAA;EAME;IACE;IACA;IACA;IACA;IACA;IACA;IAEA;IAAe;IACf;IACA;;EAGA;IACE;IACA;IACA;IACA;IAAe;IACf;IAAgB;IAAkC;IAClD;IAAS;IAAiB;IAAQ;IAClC;IACA;IACA;IACA;;EAGF;IACE;IACA;;EAIF;IACE;IAAe;IAAqB;IAAgC;IACpE;;EAGF;IACE;IACA;IAAkB;IAAyB;;EAG7C;IAAiB;;EAGjB;IACE;IAAe;IAAwB;IAAc;IACrD;;EAGF;IACE;IAAe;IAAwB;;EAGzC;IACE;IAA0B;IAAgC;IAAkB;IAAuB;IACnG;;EAGF;IACE;IAAe;IAAwB;IACvC;IACA;IAAW;;EAGb;IACE;IACA;IAA0B;IAAgC;IAC1D;IAAe;IAAqB;IACpC;IACA;;EAEA;IACE;IACA;;EAGF;IACE;IACA;IAA6B;;EAIjC;IACE;IAAsB;IAAqB;IAAyB;IACpE;IAAgB;;EAGlB;IACE;IACA;IAAkB;IAAyB;;EAG7C;IACE;IACA;IAAe;IAAwB;IACvC;IAAkB;;EAIpB;IACE;IACA;IAAU;IAAiB;IAC3B;IAAY;IAAsB;IAClC;;EAGF;IACE;IAAY;IAAsB;;EAIpC;IACE;IAAe;IACf;;EAIF;IACE;IACA;IACA;IAAe;IAAqB;IAAgC;IACpE;IACA;IACA;IAAkB;IAA6C;;EAGjE;IACE;IAAsB;IAAqB;IAAyB;;EAItE;IACE;IACA;IACA;;EAIF;IA3IF;MA4II;MACA;;IAEA;MACE;MAA+D;MAAiB;MAChF;MAAkB;MAA6C;MAC/D;;IAGF;MACE;MACA;MAA6C;MAC7C;MAA0B;MAC1B;MAAsB;MAAqB;MAAyB;MACpE;MACA;MACA;MAAa;;IAEb;MACE;MACA;;IAIJ;MAEE;;IAIF;MACE;;IAGF;MACE;MACA;;IAGF;MAAkC;;IAElC;MAGE;;IAGF;MACE;MACA;;IAGF;MACE;MACA%22,%22file%22:%22layout-dashboard.css%22%7D */
