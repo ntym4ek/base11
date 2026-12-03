@@ -29,7 +29,7 @@
       }
     }
 
-    // Текстовые поля ввода и выпадающие списки (:where() снижает вес длинного списка селекторов)
+    // Поля внутри обёртки Drupal .form-item занимают всю ширину контейнера
     :where(
       input[type="text"],
       input[type="email"],
@@ -40,126 +40,161 @@
       input[type="password"],
       input[type="search"],
       input[type="url"],
-      select
+      select,
+      textarea
     ) {
-      @include control-size(
-        var(--control-height-md),
-        var(--input-padding-y-md),
-        var(--input-padding-x-md),
-        var(--input-font-size-md),
-        var(--input-radius-md)
-      );
-
-      background-color: var(--input-bg);
-      border: var(--input-border-width) solid var(--input-border-color);
-      color: var(--input-color); font-weight: var(--input-font-weight);
-      outline: none;
-      transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
-      width: 100%; max-width: 100%;
-
-      &.input--sm,
-      &.form-control-sm {
-        @include control-size(
-          var(--control-height-sm),
-          var(--input-padding-y-sm),
-          var(--input-padding-x-sm),
-          var(--input-font-size-sm),
-          var(--input-radius-sm)
-        );
-      }
-
-      &.input--lg,
-      &.form-control-lg {
-        @include control-size(
-          var(--control-height-lg),
-          var(--input-padding-y-lg),
-          var(--input-padding-x-lg),
-          var(--input-font-size-lg),
-          var(--input-radius-lg)
-        );
-      }
-
-      &::placeholder {
-        color: var(--input-placeholder-color);
-        opacity: 1;
-      }
-
-      &:hover:not(:focus):not(:disabled) { border-color: var(--input-border-hover); }
-
-      &:focus,
-      &:focus-visible {
-        border-color: var(--input-border-focus);
-        outline: none;
-      }
-
-      &.error,
-      &[aria-invalid="true"] {
-        background-color: var(--input-bg-error);
-        border-color: var(--input-border-error);
-      }
-
-      &:disabled,
-      &[disabled],
-      &.is-disabled {
-        background-color: var(--input-bg-disabled);
-        border-color: var(--input-border-disabled);
-        color: var(--input-color-disabled); cursor: not-allowed;
-        opacity: .85;
-      }
-    }
-
-    // Выпадающий список (Select) со встроенным индикатором стрелки
-    select {
-      appearance: none;
-      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%237D7C7C'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e");
-      background-position: right .75rem center; background-repeat: no-repeat; background-size: 1rem 1rem;
-      cursor: pointer;
-      padding-right: 2.5rem;
-    }
-
-    // Многострочное поле ввода (Textarea)
-    textarea {
-      background-color: var(--input-bg);
-      border: var(--input-border-width) solid var(--input-border-color); border-radius: var(--input-radius-md);
-      color: var(--input-color); font-family: inherit; font-size: var(--input-font-size-md); font-weight: var(--input-font-weight); line-height: var(--control-line-height);
-      min-height: 5rem; max-width: 100%; width: 100%;
-      outline: none;
-      padding: var(--input-padding-y-md) var(--input-padding-x-md);
-      resize: vertical;
-      transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
-
-      &::placeholder {
-        color: var(--input-placeholder-color);
-        opacity: 1;
-      }
-
-      &:hover:not(:focus):not(:disabled) { border-color: var(--input-border-hover); }
-
-      &:focus,
-      &:focus-visible {
-        border-color: var(--input-border-focus);
-        outline: none;
-      }
-
-      &.error,
-      &[aria-invalid="true"] {
-        background-color: var(--input-bg-error);
-        border-color: var(--input-border-error);
-      }
-
-      &:disabled,
-      &[disabled],
-      &.is-disabled {
-        background-color: var(--input-bg-disabled);
-        border-color: var(--input-border-disabled);
-        color: var(--input-color-disabled); cursor: not-allowed;
-        opacity: .85;
-      }
+      width: 100%;
     }
 
     :is(.description, .form-item__description) {
       color: var(--text-muted); font-size: var(--font-size-sm);
       margin-top: .35rem;
+    }
+  }
+
+  // Текстовые поля ввода и выпадающие списки (внутри .form-item и самостоятельные .form-*)
+  :where(
+    .form-item input[type="text"],
+    .form-item input[type="email"],
+    .form-item input[type="tel"],
+    .form-item input[type="date"],
+    .form-item input[type="time"],
+    .form-item input[type="number"],
+    .form-item input[type="password"],
+    .form-item input[type="search"],
+    .form-item input[type="url"],
+    .form-item select,
+    input.form-text,
+    input.form-email,
+    input.form-tel,
+    input.form-date,
+    input.form-time,
+    input.form-number,
+    input.form-search,
+    input.form-url,
+    select.form-select
+  ) {
+    @include control-size(
+      var(--control-height-md),
+      var(--input-padding-y-md),
+      var(--input-padding-x-md),
+      var(--input-font-size-md),
+      var(--input-radius-md)
+    );
+
+    background-color: var(--input-bg);
+    border: var(--input-border-width) solid var(--input-border-color);
+    color: var(--input-color); font-weight: var(--input-font-weight);
+    max-width: 100%;
+    outline: none;
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+
+    &.input--sm,
+    &.form-control-sm {
+      @include control-size(
+        var(--control-height-sm),
+        var(--input-padding-y-sm),
+        var(--input-padding-x-sm),
+        var(--input-font-size-sm),
+        var(--input-radius-sm)
+      );
+    }
+
+    &.input--lg,
+    &.form-control-lg {
+      @include control-size(
+        var(--control-height-lg),
+        var(--input-padding-y-lg),
+        var(--input-padding-x-lg),
+        var(--input-font-size-lg),
+        var(--input-radius-lg)
+      );
+    }
+
+    &::placeholder {
+      color: var(--input-placeholder-color);
+      opacity: 1;
+    }
+
+    &:hover:not(:focus):not(:disabled) { border-color: var(--input-border-hover); }
+
+    &:focus,
+    &:focus-visible {
+      border-color: var(--input-border-focus);
+      outline: none;
+    }
+
+    &.error,
+    &[aria-invalid="true"] {
+      background-color: var(--input-bg-error);
+      border-color: var(--input-border-error);
+    }
+
+    &:disabled,
+    &[disabled],
+    &.is-disabled {
+      background-color: var(--input-bg-disabled);
+      border-color: var(--input-border-disabled);
+      color: var(--input-color-disabled); cursor: not-allowed;
+      opacity: .85;
+    }
+  }
+
+  // Выпадающий список (Select) со встроенным индикатором стрелки
+  :where(.form-item select, select.form-select) {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%237D7C7C'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e");
+    background-position: right .75rem center; background-repeat: no-repeat; background-size: 1rem 1rem;
+    cursor: pointer;
+    padding-right: 2.5rem;
+
+    &.input--sm,
+    &.form-control-sm {
+      background-position: right .5rem center; background-size: .875rem .875rem;
+      padding-right: 2rem;
+    }
+
+    &.input--lg,
+    &.form-control-lg { padding-right: 2.75rem; }
+  }
+
+  // Многострочное поле ввода (Textarea)
+  :where(.form-item textarea, textarea.form-textarea) {
+    background-color: var(--input-bg);
+    border: var(--input-border-width) solid var(--input-border-color); border-radius: var(--input-radius-md);
+    color: var(--input-color); font-family: inherit; font-size: var(--input-font-size-md); font-weight: var(--input-font-weight); line-height: var(--control-line-height);
+    max-width: 100%; min-height: 5rem;
+    outline: none;
+    padding: var(--input-padding-y-md) var(--input-padding-x-md);
+    resize: vertical;
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+
+    &::placeholder {
+      color: var(--input-placeholder-color);
+      opacity: 1;
+    }
+
+    &:hover:not(:focus):not(:disabled) { border-color: var(--input-border-hover); }
+
+    &:focus,
+    &:focus-visible {
+      border-color: var(--input-border-focus);
+      outline: none;
+    }
+
+    &.error,
+    &[aria-invalid="true"] {
+      background-color: var(--input-bg-error);
+      border-color: var(--input-border-error);
+    }
+
+    &:disabled,
+    &[disabled],
+    &.is-disabled {
+      background-color: var(--input-bg-disabled);
+      border-color: var(--input-border-disabled);
+      color: var(--input-color-disabled); cursor: not-allowed;
+      opacity: .85;
     }
   }
 
