@@ -79,19 +79,22 @@
 
   // --- 5. Выпадающие кнопки (Dropbutton) ----------------------------------
   .dropbutton-wrapper {
-    display: inline-flex;
+    display: inline-flex; align-items: flex-start;
     margin: 0;
+    position: relative; vertical-align: middle;
+
+    &.open { z-index: 100; }
   }
 
   td .dropbutton-wrapper { margin: 0; }
 
-  .js td .dropbutton-multiple {
-    margin-right: 0; padding-right: 0;
+  .dropbutton-widget .dropbutton {
+    list-style: none;
+    margin: 0; padding: 0;
 
-    .dropbutton-widget { position: relative; }
-
-    &.open .dropbutton-widget {
-      position: absolute; right: 0; top: 0; z-index: 100;
+    li {
+      display: block;
+      margin: 0;
     }
   }
 
@@ -99,40 +102,52 @@
     background-color: var(--surface-card);
     border: 1px solid var(--border-color); border-radius: var(--control-radius-sm);
     box-shadow: var(--shadow-sm);
-    position: relative;
+    overflow: hidden;
+    position: relative; text-align: left;
     transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
 
     &:hover { border-color: var(--text-muted); }
 
-    .dropbutton .dropbutton-action > * {
+    .dropbutton-action > * {
+      background: transparent;
+      border: 0; border-radius: 0;
+      box-shadow: none;
       color: var(--text-color); font-size: var(--control-font-size-sm); font-weight: 500; line-height: 1.4; text-decoration: none;
-      display: block;
-      padding: .35rem .75rem;
+      display: flex; align-items: center;
+      min-height: calc(var(--control-height-sm) - 2px); width: 100%;
+      padding: .25rem .75rem;
       transition: background-color var(--transition-fast), color var(--transition-fast);
       white-space: nowrap;
 
       &:hover,
       &:focus {
         background-color: var(--page-bg);
+        box-shadow: none;
         color: var(--brand-primary);
+        transform: none;
       }
     }
 
-    .dropbutton .secondary-action { border-top: 1px solid var(--border-color-light); }
+    .secondary-action { border-top: 1px solid var(--border-color-light); }
   }
 
   .js .dropbutton-multiple {
-    .dropbutton-widget { padding-right: 1.75rem; }
+    height: var(--control-height-sm);
+    margin-right: 0; padding-right: 0;
 
-    &.open .dropbutton-widget {
-      box-shadow: var(--shadow-md);
-      z-index: 100;
+    .dropbutton > .dropbutton-action:first-child { padding-right: 1.75rem; }
+    .dropbutton > .secondary-action { display: none; }
+
+    &.open {
+      .dropbutton-widget { box-shadow: var(--shadow-md); }
+      .dropbutton > .secondary-action { display: block; }
+      .dropbutton-arrow { border-bottom: .3rem solid currentColor; border-top: 0; }
     }
 
     .dropbutton-toggle {
       border-left: 1px solid var(--border-color-light);
-      bottom: 0; position: absolute; right: 0; top: 0;
-      width: 1.75rem;
+      height: calc(var(--control-height-sm) - 2px); width: 1.75rem;
+      position: absolute; right: 0; top: 0;
 
       button {
         background: none;
@@ -145,6 +160,7 @@
 
         &:hover,
         &:focus {
+          background-color: var(--page-bg);
           color: var(--brand-primary);
         }
       }
@@ -156,10 +172,6 @@
       height: 0; width: 0;
       margin: 0;
       position: static;
-    }
-
-    &.open .dropbutton-arrow {
-      border-bottom: .3rem solid currentColor; border-top: 0;
     }
   }
 
