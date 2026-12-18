@@ -72,6 +72,9 @@ menu-mobile:
 
 # Двусторонняя синхронизация основного слайдера Swiper с блоком миниатюр (превью)
 swiper-thumbs:
+  css:
+    component:
+      css/extensions/swiper-thumbs.css: {}
   js:
     js/swiper-thumbs.js: {}
   dependencies:

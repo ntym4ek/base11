@@ -1,0 +1,56 @@
+// ==========================================================================
+// Пред-инициализационная стабилизация ленты миниатюр (.swiper-thumbs) Base11
+// ==========================================================================
+
+@use "../supplies/b11-layers";
+
+@layer b11.components {
+  // Стабилизируем направление и отступы .swiper-thumbs до инициализации Swiper JS.
+  // После запуска скрипта Swiper добавляет .swiper-initialized и управляет отступами сам.
+  .swiper-thumbs:not(.swiper-initialized) {
+    overflow: hidden;
+
+    > .swiper-wrapper {
+      display: flex; gap: var(--swiper-thumbs-gap, 20px);
+    }
+
+    // По умолчанию (без data-thumbs-direction или при vertical) — вертикальный столбец.
+    &:not([data-thumbs-direction="horizontal"]) > .swiper-wrapper { flex-direction: column; }
+
+    // При явном data-thumbs-direction="horizontal" — горизонтальная строка.
+    &[data-thumbs-direction="horizontal"] > .swiper-wrapper { flex-direction: row; }
+
+    // Типовые значения data-thumbs-space-between до запуска JS.
+    &[data-thumbs-space-between="0"] > .swiper-wrapper { gap: 0; }
+    &[data-thumbs-space-between="8"] > .swiper-wrapper { gap: 8px; }
+    &[data-thumbs-space-between="12"] > .swiper-wrapper { gap: 12px; }
+    &[data-thumbs-space-between="16"] > .swiper-wrapper { gap: 16px; }
+  }
+}
+
+//<editor-fold defaultstate="collapsed" desc="Описание и примеры использования swiper-thumbs.scss">
+// Назначение:
+//   Предотвращает визуальный скачок (CLS) ленты миниатюр Swiper до загрузки и
+//   инициализации JS-модуля base11/swiper-thumbs (js/swiper-thumbs.js).
+//
+// Как работает:
+//   - Пока на элементе .swiper-thumbs отсутствует класс .swiper-initialized,
+//     правила фиксируют flex-направление (column по умолчанию или row при
+//     data-thumbs-direction='horizontal') и отступ между слайдами (gap).
+//   - После запуска SwiperJS добавляет .swiper-initialized и .swiper-vertical /
+//     .swiper-horizontal, а также проставляет inline-отступы, поэтому эти
+//     стартовые правила автоматически отключаются.
+//   - Если направление меняется по брейкпоинту через data-thumbs-breakpoints
+//     (например, с horizontal на vertical при >= 768px или >= 1366px), подтема
+//     может дополнительно переопределить flex-direction или gap на нужном
+//     брейкпоинте или задать переменную --swiper-thumbs-gap.
+//
+// Пример подключения в Twig-шаблоне подтемы:
+//   {{ attach_library('base11/swiper-thumbs') }}
+//   <div class="swiper swiper-thumbs"
+//        data-parent-swiper-id="{{ id }}"
+//        data-thumbs-direction="vertical"
+//        data-thumbs-space-between="12">
+//     <div class="swiper-wrapper">...</div>
+//   </div>
+//</editor-fold>

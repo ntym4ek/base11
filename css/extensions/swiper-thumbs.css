@@ -1,0 +1,30 @@
+@layer b11.reset, b11.tokens, b11.base, b11.layout, b11.elements, b11.components, b11.utilities;
+@layer b11.components {
+  .swiper-thumbs:not(.swiper-initialized) {
+    overflow: hidden;
+  }
+  .swiper-thumbs:not(.swiper-initialized) > .swiper-wrapper {
+    display: flex;
+    gap: var(--swiper-thumbs-gap, 20px);
+  }
+  .swiper-thumbs:not(.swiper-initialized):not([data-thumbs-direction=horizontal]) > .swiper-wrapper {
+    flex-direction: column;
+  }
+  .swiper-thumbs:not(.swiper-initialized)[data-thumbs-direction=horizontal] > .swiper-wrapper {
+    flex-direction: row;
+  }
+  .swiper-thumbs:not(.swiper-initialized)[data-thumbs-space-between="0"] > .swiper-wrapper {
+    gap: 0;
+  }
+  .swiper-thumbs:not(.swiper-initialized)[data-thumbs-space-between="8"] > .swiper-wrapper {
+    gap: 8px;
+  }
+  .swiper-thumbs:not(.swiper-initialized)[data-thumbs-space-between="12"] > .swiper-wrapper {
+    gap: 12px;
+  }
+  .swiper-thumbs:not(.swiper-initialized)[data-thumbs-space-between="16"] > .swiper-wrapper {
+    gap: 16px;
+  }
+}
+
+/*# sourceMappingURL=data:application/json;charset=utf-8,%7B%22version%22:3,%22sourceRoot%22:%22%22,%22sources%22:%5B%22../supplies/_b11-layers.scss%22,%22swiper-thumbs.scss%22%5D,%22names%22:%5B%5D,%22mappings%22:%22AAOA;ACDA;EAGE;IACE;;EAEA;IACE;IAAe;;EAIjB;IAAgE;;EAGhE;IAA0D;;EAG1D;IAAqD;;EACrD;IAAqD;;EACrD;IAAsD;;EACtD;IAAsD%22,%22file%22:%22swiper-thumbs.css%22%7D */
