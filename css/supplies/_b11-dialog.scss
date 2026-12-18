@@ -113,3 +113,16 @@
     }
   }
 }
+
+// --- 6. Защита z-index модальных окон от неслоёного core.css jQuery UI ----
+//<editor-fold defaultstate="collapsed" desc="Описание: почему .ui-front вынесен за пределы @layer">
+// Библиотека ядра core/internal.jquery_ui подключает неслоёный файл
+// core/assets/vendor/jquery.ui/themes/base/core.css с правилом .ui-front { z-index: 100 }.
+// Неслоёные стили всегда перекрывают правила внутри @layer (а при AJAX-подгрузке
+// core.css вставляется в <head> после стилей темы), из-за чего jQuery UI Dialog
+// вычисляет z-index оверлея как 100 - 1 = 99 и шапка (--z-sticky: 300) перекрывает фон.
+// Селекторы со специфичностью (0, 2, 0) вне @layer гарантируют приоритет токенов
+// без !important, сохраняя динамический стек jQuery UI для вложенных диалогов.
+//</editor-fold>
+.ui-widget-overlay.ui-front { z-index: var(--z-modal-backdrop); }
+.ui-dialog.ui-front         { z-index: var(--z-modal); }
