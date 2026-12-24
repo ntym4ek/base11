@@ -64,6 +64,8 @@
   // --- Подвал страницы ----------------------------------------------------
   .page-footer {
     background: var(--footer-bg);
+    // Перекрывает возможный субпиксельный зазор (<1px) при дробной высоте документа без увеличения scrollHeight
+    box-shadow: 0 2px 0 var(--footer-bg);
     color: var(--footer-color);
 
     a:not(.button) {

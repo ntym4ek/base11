@@ -326,4 +326,13 @@
       }
     }
   }
+
+  // --- 10. Фиксация координат скрытых системных регионов в корне <body> ---
+  // core/misc/announce.js добавляет #drupal-live-announce (.visually-hidden, 1×1px,
+  // position: absolute без top/left) в конец <body> после футера, что увеличивает
+  // scrollHeight на 1–2px и создаёт светлую полосу под тёмным подвалом.
+  #drupal-live-announce,
+  body > .visually-hidden:not(:focus-within) {
+    left: 0; top: 0;
+  }
 }
