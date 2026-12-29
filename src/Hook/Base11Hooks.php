@@ -9,6 +9,7 @@ use Drupal\Core\Extension\ThemeSettingsProvider;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Hook\Attribute\Hook;
 use Drupal\Core\Render\Element;
+use Drupal\Core\Render\Markup;
 use Drupal\Core\Security\TrustedCallbackInterface;
 use Drupal\Core\StringTranslation\StringTranslationTrait;
 use Drupal\Core\Template\Attribute;
@@ -50,6 +51,87 @@ class Base11Hooks implements TrustedCallbackInterface {
     $variables['#attached']['drupalSettings']['theme'] = [
       'page_offside_hide_width' => $this->themeSettingsProvider->getSetting('page-offside-hide-width') ?? '1024',
     ];
+  }
+
+  /**
+   * Реализует hook_preprocess_HOOK() для шаблона breadcrumb.html.twig.
+   *
+   * Формирует и прикрепляет структурированные данные JSON-LD BreadcrumbList
+   * (Schema.org) с абсолютными URL для публичных страниц сайта.
+   */
+  #[Hook('preprocess_breadcrumb')]
+  public function preprocessBreadcrumb(array &$variables): void {
+    if (\Drupal::service('router.admin_context')->isAdminRoute()) {
+      return;
+    }
+
+    if (empty($variables['breadcrumb']) || !is_array($variables['breadcrumb'])) {
+      return;
+    }
+
+    $base_url = \Drupal::request()->getSchemeAndHttpHost();
+    $renderer = \Drupal::service('renderer');
+    $items = [];
+    $position = 1;
+
+    foreach ($variables['breadcrumb'] as $item) {
+      $raw_text = $item['text'] ?? '';
+      if (is_array($raw_text)) {
+        $name = (string) $renderer->renderInIsolation($raw_text);
+      }
+      else {
+        $name = (string) $raw_text;
+      }
+      $name = trim(html_entity_decode(strip_tags($name), ENT_QUOTES | ENT_HTML5, 'UTF-8'));
+
+      if ($name === '') {
+        continue;
+      }
+
+      $entry = [
+        '@type' => 'ListItem',
+        'position' => $position++,
+        'name' => $name,
+      ];
+
+      if (!empty($item['url'])) {
+        $url = (string) $item['url'];
+        if (!preg_match('#^https?://#i', $url)) {
+          $url = $base_url . '/' . ltrim($url, '/');
+        }
+        $entry['item'] = $url;
+      }
+
+      $items[] = $entry;
+    }
+
+    if (count($items) < 2) {
+      return;
+    }
+
+    $schema = [
+      '@context' => 'https://schema.org',
+      '@type' => 'BreadcrumbList',
+      'itemListElement' => $items,
+    ];
+
+    $json = json_encode($schema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG);
+    if ($json === FALSE) {
+      return;
+    }
+
+    $variables['#attached']['html_head'][] = [
+      [
+        '#type' => 'html_tag',
+        '#tag' => 'script',
+        '#value' => Markup::create($json),
+        '#attributes' => [
+          'type' => 'application/ld+json',
+        ],
+      ],
+      'base11_schema_breadcrumb',
+    ];
+    $variables['#cache']['contexts'][] = 'url.site';
   }
 
   /**
