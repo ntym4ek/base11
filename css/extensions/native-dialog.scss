@@ -72,8 +72,10 @@
         @starting-style { transform: translateX(-100%); }
       }
     }
+  }
 
-    // --- Внутренняя структура окна ----------------------------------------
+  // --- Внутренняя структура окна (отдельно от тега dialog) --------------
+  .b11-dialog {
     &__header {
       border-bottom: 1px solid var(--border-color-light);
       display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; gap: 1rem;

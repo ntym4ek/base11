@@ -79,7 +79,7 @@
       transform: translateX(-100%);
     }
   }
-  dialog.b11-dialog__header {
+  .b11-dialog__header {
     border-bottom: 1px solid var(--border-color-light);
     display: flex;
     align-items: center;
@@ -88,14 +88,14 @@
     gap: 1rem;
     padding: 1.25rem 1.5rem;
   }
-  dialog.b11-dialog__title {
+  .b11-dialog__title {
     font-family: var(--font-family-heading);
     font-size: var(--font-size-lg);
     font-weight: 700;
     line-height: var(--line-height-sm);
     margin: 0;
   }
-  dialog.b11-dialog__close {
+  .b11-dialog__close {
     background: transparent;
     border: 0;
     border-radius: 50%;
@@ -110,17 +110,17 @@
     width: 2.25rem;
     height: 2.25rem;
   }
-  dialog.b11-dialog__close:hover {
+  .b11-dialog__close:hover {
     background-color: var(--surface-hover);
     color: var(--modal-close-hover-color);
   }
-  dialog.b11-dialog__body {
+  .b11-dialog__body {
     flex-grow: 1;
     overflow-y: auto;
     padding: 1.5rem;
     -webkit-overflow-scrolling: touch;
   }
-  dialog.b11-dialog__footer {
+  .b11-dialog__footer {
     border-top: 1px solid var(--border-color-light);
     display: flex;
     flex-shrink: 0;
@@ -131,4 +131,4 @@
   }
 }
 
-/*# sourceMappingURL=data:application/json;charset=utf-8,%7B%22version%22:3,%22sourceRoot%22:%22%22,%22sources%22:%5B%22../supplies/_b11-layers.scss%22,%22native-dialog.scss%22%5D,%22names%22:%5B%5D,%22mappings%22:%22AAOA;ACDA;EACE;IACE;IACA;IAAW;IACX;IAAiC;IACjC;IACA;IACA;IAAiC;IACjC;IAAY;IAAkB;IAC9B;IACA;IACA;;EAEA;IACE;IAAe;IACf;IACA;;EAEA;IALF;MAMI;MACA;;;EAGF;IACE;;EAEA;IAHF;MAGoB;;;EAItB;IACE;IACA;IACA;IACA;IACA;;EAIF;IAAY;;EACZ;IAAY;;EAGZ;IAEE;IACA;IAAgB;IAAoB;IACpC;IACA;IACA;;EAEA;IACE;;EAEA;IAHF;MAGoB;;;EAItB;IACE;IACA;;EAEA;IACE;;EAEA;IAHF;MAGoB;;;EAKtB;IACE;IACA;IAAe;IAAqB;IAAgC;IAAgB;IACpF;;EAGF;IACE;IAAyC;IAAgC;IAAkB;IAC3F;;EAGF;IACE;IACA;IAAW;IACX;IAAiC;IACjC;IAAsB;IAAqB;IAAyB;IACpE;IACA;IACA;IAAgB;;EAEhB;IACE;IACA;;EAIJ;IACE;IACA;IACA;IACA;;EAGF;IACE;IACA;IAAe;IAAgB;IAAiB;IAA2B;IAC3E%22,%22file%22:%22native-dialog.css%22%7D */
+/*# sourceMappingURL=data:application/json;charset=utf-8,%7B%22version%22:3,%22sourceRoot%22:%22%22,%22sources%22:%5B%22../supplies/_b11-layers.scss%22,%22native-dialog.scss%22%5D,%22names%22:%5B%5D,%22mappings%22:%22AAOA;ACDA;EACE;IACE;IACA;IAAW;IACX;IAAiC;IACjC;IACA;IACA;IAAiC;IACjC;IAAY;IAAkB;IAC9B;IACA;IACA;;EAEA;IACE;IAAe;IACf;IACA;;EAEA;IALF;MAMI;MACA;;;EAGF;IACE;;EAEA;IAHF;MAGoB;;;EAItB;IACE;IACA;IACA;IACA;IACA;;EAIF;IAAY;;EACZ;IAAY;;EAGZ;IAEE;IACA;IAAgB;IAAoB;IACpC;IACA;IACA;;EAEA;IACE;;EAEA;IAHF;MAGoB;;;EAItB;IACE;IACA;;EAEA;IACE;;EAEA;IAHF;MAGoB;;;EAOtB;IACE;IACA;IAAe;IAAqB;IAAgC;IAAgB;IACpF;;EAGF;IACE;IAAyC;IAAgC;IAAkB;IAC3F;;EAGF;IACE;IACA;IAAW;IACX;IAAiC;IACjC;IAAsB;IAAqB;IAAyB;IACpE;IACA;IACA;IAAgB;;EAEhB;IACE;IACA;;EAIJ;IACE;IACA;IACA;IACA;;EAGF;IACE;IACA;IAAe;IAAgB;IAAiB;IAA2B;IAC3E%22,%22file%22:%22native-dialog.css%22%7D */
