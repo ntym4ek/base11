@@ -14,6 +14,19 @@
     scrollbar-gutter: stable;
   }
 
+  //<editor-fold defaultstate="collapsed" desc="Описание: защита от двойной компенсации скроллбара в Drupal 11.5+">
+  // Начиная с Drupal 11.5 (tua-body-scroll-lock >= 1.6.3), при открытии модального окна
+  // Drupal.dialog вычисляет ширину скроллбара до установки overflow: hidden и добавляет
+  // на <html> инлайн-стиль padding-right (15–17px). Поскольку html уже резервирует место
+  // через scrollbar-gutter: stable, возникает двойная компенсация и сдвиг контента влево.
+  // Обёртка @supports сохраняет штатную компенсацию в браузерах без scrollbar-gutter.
+  //</editor-fold>
+  @supports (scrollbar-gutter: stable) {
+    html[style*="overflow: hidden"] {
+      padding-right: 0 !important;
+    }
+  }
+
   // --- Видимый фокус для клавиатурной навигации (WCAG 2.1 & 2.2) -----------
   :focus-visible {
     outline: var(--focus-ring-width) solid var(--focus-ring-color);
